@@ -10,13 +10,6 @@
 #include <memory>
 #include <string>
 
-#ifdef _WIN32
-#include <basetsd.h>
-#ifdef _MSC_VER
-typedef SSIZE_T ssize_t;
-#endif
-#endif
-
 #include "IXNetSystem.h"
 
 namespace ix

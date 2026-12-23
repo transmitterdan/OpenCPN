@@ -76,6 +76,10 @@ struct pollfd
 namespace ix
 {
 #ifdef _WIN32
+    typedef SSIZE_T ssize_t;
+#endif
+
+#ifdef _WIN32
     typedef SOCKET socket_t;
 #else
     typedef int socket_t;

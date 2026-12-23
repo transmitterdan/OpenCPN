@@ -7,8 +7,8 @@ Forwarded: https://github.com/ofalk/libdnet/pull/102
 
 ---
  include/config.h.in | 4 ++--
- include/dnet/os.h   | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ include/dnet/os.h   | 5 ++++-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/include/config.h.in b/include/config.h.in
 index d57625b..87d1243 100644
@@ -32,12 +32,15 @@ diff --git a/include/dnet/os.h b/include/dnet/os.h
 index 29d3ea8..aa659d3 100644
 --- a/include/dnet/os.h
 +++ b/include/dnet/os.h
-@@ -23,7 +23,7 @@
+@@ -23,7 +23,10 @@
    typedef u_short	uint16_t;
    typedef u_int		uint32_t;
  # ifndef __CYGWIN__
 -  typedef long		ssize_t;
-+  typedef ptrdiff_t 	ssize_t;
++#  if !defined(HAVE_SSIZE_T) && !defined(_SSIZE_T_DEFINED) && !defined(_SSIZE_T_)
++  typedef SSIZE_T 	ssize_t;
++#   define HAVE_SSIZE_T
++#  endif
  # endif
  #else
  # include <sys/param.h>
